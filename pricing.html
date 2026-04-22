@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الباقات والأسعار - زواج قلبين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = { theme: { extend: { colors: { primary: '#e46d95', secondary: '#a2649a', lightbg: '#f8f9fa' }, fontFamily: { sans: ['Tajawal', 'sans-serif'] }, boxShadow: { 'premium': '0 20px 40px -15px rgba(228, 109, 149, 0.25)' } } } }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased pb-16">
+    <nav class="w-full glass-header px-6 py-4 fixed top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="i.png" alt="Logo" class="h-10 w-auto">
+                <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">زواج قلبين</span>
+            </a>
+            <a href="index.html" class="text-gray-500 hover:text-primary font-bold text-sm transition">الرئيسية</a>
+        </div>
+    </nav>
+
+    <div class="pt-36 pb-12 text-center px-4">
+        <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 mb-4" data-ar="الباقات والأسعار" data-en="Pricing & Packages">الباقات والأسعار</h1>
+        <p class="text-gray-500 text-lg max-w-xl mx-auto" data-ar="اختر الباقة الأنسب التي تساعدك في العثور على شريك حياتك بشكل أسرع" data-en="Choose the package that helps you find your partner faster">التسجيل وتصفح المنصة مجانيان. اشترك لترقية ملفك والحصول على ميزات استثنائية تعزز من فرص تواصلك.</p>
+    </div>
+
+    <!-- Pricing Toggle (Monthly / Annual) -->
+    <div class="flex justify-center items-center gap-3 mb-12">
+        <span class="text-sm font-bold text-gray-500">شهري</span>
+        <div class="w-14 h-8 bg-pink-100 rounded-full relative cursor-pointer focus:outline-none">
+            <div class="absolute right-1 top-1 w-6 h-6 bg-primary rounded-full transition-transform"></div>
+        </div>
+        <span class="text-sm font-bold text-gray-900">سنوي <span class="text-xs text-green-500 bg-green-50 px-2 py-0.5 rounded-full mr-1">خصم 20%</span></span>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <!-- Basic/Free Tier -->
+        <div class="glass-card p-8 rounded-[2rem] border border-white/60 hover-lift flex flex-col mt-4 md:mt-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-2">الباقة الأساسية</h3>
+            <div class="text-3xl font-extrabold text-gray-900 mb-6 flex items-baseline gap-1">
+                مجاناً
+            </div>
+            <p class="text-sm text-gray-500 mb-6">مناسبة لتجربة المنصة واستعراض المشتركين الأساسيين.</p>
+            <ul class="space-y-4 mb-8 flex-1">
+                <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> إنشاء الحساب مجاناً
+                </li>
+                <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> تصفح محدود للملفات (5 يومياً)
+                </li>
+                <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                    <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> استقبال طلبات التواصل
+                </li>
+                <li class="flex items-center gap-3 text-sm text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> دعم فني عادي
+                </li>
+                <li class="flex items-center gap-3 text-sm text-gray-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> تمييز الملف في البحث
+                </li>
+            </ul>
+            <a href="register.html" class="w-full py-3 rounded-xl border-2 border-gray-200 text-gray-600 font-bold text-center block hover:bg-gray-50 transition">التسجيل مجاناً</a>
+        </div>
+
+        <!-- Premium Tier (Highlighted) -->
+        <div class="bg-gradient-to-br from-primary to-secondary p-1 rounded-[2rem] hover-lift relative md:-mt-4">
+            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-yellow-400 text-yellow-900 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap shadow-md">الأكثر شيوعاً</div>
+            <div class="bg-white p-8 rounded-[1.8rem] h-full flex flex-col shadow-premium">
+                <h3 class="text-xl font-bold text-primary mb-2">الباقة المميزة</h3>
+                <div class="text-4xl font-extrabold text-gray-900 mb-6 flex items-baseline gap-1">
+                    $19 <span class="text-lg text-gray-400 font-medium">/ شهر</span>
+                </div>
+                <p class="text-sm text-gray-500 mb-6">الأفضل لمن يبحث بجدية، مع زيادة ملحوظة لفرص القبول.</p>
+                <ul class="space-y-4 mb-8 flex-1">
+                    <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> استعراض ملفات غير محدود
+                    </li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> إرسال طلبات تواصل غير محدودة
+                    </li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> شارة "حساب مميز" في الملف
+                    </li>
+                    <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> معرفة من قام بزيارة ملفك
+                    </li>
+                    <li class="flex items-center gap-3 text-sm text-gray-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> دعم ومراجعة أولوية للحساب
+                    </li>
+                </ul>
+                <button class="w-full py-3 rounded-xl bg-primary text-white font-bold shadow-md hover:bg-pink-500 transition">اشترك الآن</button>
+            </div>
+        </div>
+
+        <!-- VIP Tier -->
+        <div class="glass-card p-8 rounded-[2rem] border border-white/60 hover-lift flex flex-col mt-4 md:mt-8 relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-24 h-24 bg-yellow-400 opacity-10 rounded-full blur-xl pointer-events-none"></div>
+            <h3 class="text-xl font-bold text-gray-900 mb-2">باقة النخبة (VIP)</h3>
+            <div class="text-3xl font-extrabold text-gray-900 mb-6 flex items-baseline gap-1">
+                $49 <span class="text-sm text-gray-400 font-medium">/ شهر</span>
+            </div>
+            <p class="text-sm text-gray-500 mb-6">تجربة النخبة. ظهور في النتائج الأولى ودعم مخصص بالكامل.</p>
+            <ul class="space-y-4 mb-8 flex-1">
+                <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                    <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> كافة مميزات الباقة المميزة
+                </li>
+                <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                    <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> ظهور ملفك أولاً في نتائج البحث
+                </li>
+                <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                    <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> تخطي حد انتظار رسائل الموافقة
+                </li>
+                <li class="flex items-center gap-3 text-sm font-medium text-gray-700">
+                    <svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> دعم شخصي وتوثيق فوري سريع
+                </li>
+            </ul>
+            <button class="w-full py-3 rounded-xl bg-gray-900 text-white font-bold hover:bg-gray-800 transition">تواصل للاشتراك</button>
+        </div>
+
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

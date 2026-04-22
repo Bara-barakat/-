@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل الطلب - زواج قلبين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#e46d95', secondary: '#a2649a', lightbg: '#f8f9fa' },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased">
+    <!-- Navbar -->
+    <nav class="w-full glass-header px-6 py-4 fixed top-0 z-50 shadow-sm border-b border-gray-100">
+        <div class="max-w-4xl mx-auto flex justify-between items-center">
+            <a href="requests.html" class="flex items-center gap-2 text-gray-600 hover:text-primary transition font-bold text-sm">
+                <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg> 
+                <span>عودة للطلبات</span>
+            </a>
+            <span class="text-lg font-bold text-gray-800">تفاصيل الطلب</span>
+            <div class="w-20"></div> <!-- Placeholder for flex-between centering -->
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 pt-28 pb-12">
+        
+        <!-- Action Banner (Pending Request) -->
+        <!-- Decorative background elements -->
+        <!-- <div class="bg-pink-50 border border-primary/20 rounded-2xl p-5 mb-14 flex flex-col md:flex-row justify-between items-center gap-4 shadow-sm relative overflow-hidden">
+            <div class="absolute top-[-20%] right-[-10%] w-32 h-32 bg-primary/10 rounded-full blur-2xl"></div>
+            
+            <div class="relative z-10 text-center md:text-right">
+                <h3 class="font-extrabold text-primary text-xl flex justify-center md:justify-start items-center gap-2 mb-1">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path></svg>
+                    طلب تواصل واصلك حديثاً!
+                </h3>
+                <p class="text-sm font-medium text-gray-700">هذا العضو مهتم بالتواصل معك، راجع ملفه الشخصي واتخذ القرار المناسب.</p>
+            </div>
+            
+            <div class="flex gap-3 relative z-10 w-full md:w-auto">
+                <button class="flex-1 md:flex-none justify-center bg-primary hover:bg-pink-600 text-white px-6 py-2.5 rounded-xl font-bold shadow-premium transition hover-lift flex items-center gap-2 text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg> قبــول الطلب
+                </button>
+                <button class="flex-1 md:flex-none justify-center bg-white border-2 border-gray-200 hover:border-gray-300 hover:bg-gray-50 text-gray-500 px-6 py-2.5 rounded-xl font-bold transition flex items-center gap-2 text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg> رفض
+                </button>
+            </div>
+        </div> -->
+
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-10 mb-8 mt-12 relative shadow-sm">
+            <!-- Avatar Header -->
+            <div class="absolute -top-16 left-1/2 transform -translate-x-1/2 flex flex-col items-center">
+                <div class="w-32 h-32 rounded-full border-4 border-white shadow-lg overflow-hidden bg-gray-100 relative group">
+                    <!-- Image Blur (Privacy implementation as requested in PRD) -->
+                    <img src="https://i.pravatar.cc/300?img=11" class="w-full h-full object-cover blur-sm" alt="Avatar">
+                    <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"></path></svg>
+                    </div>
+                </div>
+                <span class="mt-2 text-xs font-bold bg-white text-gray-500 px-3 py-1 rounded-full shadow-sm border border-gray-100">الصورة مخفية لخصوصية المرسل</span>
+            </div>
+
+            <!-- Profile Info -->
+            <div class="mt-20 text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">أحمد محمود</h1>
+                <p class="text-lg text-gray-500 mb-1">32 سنة • مصر، القاهرة</p>
+                <div class="flex justify-center items-center gap-3 mt-4 mb-6">
+                    <span class="bg-green-50 text-green-600 px-3 py-1 rounded-full text-sm font-bold border border-green-100 flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-green-500"></span> متصل الآن
+                    </span>
+                    <span class="bg-blue-50 text-blue-600 px-3 py-1 rounded-full text-sm font-bold border border-blue-100">
+                        موثق
+                    </span>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex justify-center gap-4">
+                    <button class="bg-primary hover:bg-pink-500 transition text-white px-8 py-3.5 rounded-xl shadow-premium font-bold text-lg hover-lift flex items-center gap-2">
+                        إرسال طلب تواصل 
+                        <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"></path></svg>
+                    </button>
+                    <button class="bg-white border-2 border-gray-200 hover:border-primary hover:text-primary transition text-gray-400 px-4 py-3.5 rounded-xl shadow-sm hover-lift flex items-center justify-center">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Details -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 border-t border-gray-100 pt-10">
+                <!-- Data Block 1 -->
+                <div>
+                    <h3 class="text-xl font-extrabold text-secondary mb-6 flex items-center gap-3">
+                        <span class="p-2 bg-purple-50 rounded-lg text-secondary">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </span>
+                        معلومات شخصية
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4 border-b border-gray-50 pb-3">
+                            <span class="text-gray-500 font-medium w-1/3">الحالة الاجتماعية</span>
+                            <span class="text-gray-900 font-bold text-lg w-2/3">أعزب</span>
+                        </li>
+                        <li class="flex items-center gap-4 border-b border-gray-50 pb-3">
+                            <span class="text-gray-500 font-medium w-1/3">التعليم</span>
+                            <span class="text-gray-900 font-bold text-lg w-2/3">بكالوريوس هندسة حاسبات</span>
+                        </li>
+                        <li class="flex items-center gap-4 border-b border-gray-50 pb-3">
+                            <span class="text-gray-500 font-medium w-1/3">العمل</span>
+                            <span class="text-gray-900 font-bold text-lg w-2/3">مهندس برمجيات</span>
+                        </li>
+                        <li class="flex items-center gap-4 border-b border-gray-50 pb-3">
+                            <span class="text-gray-500 font-medium w-1/3">وجود أطفال</span>
+                            <span class="text-gray-900 font-bold text-lg w-2/3">لا يوجد</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Data Block 2 -->
+                <div>
+                    <h3 class="text-xl font-extrabold text-secondary mb-6 flex items-center gap-3">
+                        <span class="p-2 bg-purple-50 rounded-lg text-secondary">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                        </span>
+                        المظهر العام والدين
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-center gap-4 border-b border-gray-50 pb-3">
+                            <span class="text-gray-500 font-medium w-1/3">الطول / الوزن</span>
+                            <span class="text-gray-900 font-bold text-lg w-2/3">180 سم / 75 كجم</span>
+                        </li>
+                        <li class="flex items-center gap-4 border-b border-gray-50 pb-3">
+                            <span class="text-gray-500 font-medium w-1/3">لون البشرة</span>
+                            <span class="text-gray-900 font-bold text-lg w-2/3">قمحي مائل للبياض</span>
+                        </li>
+                        <li class="flex items-center gap-4 border-b border-gray-50 pb-3">
+                            <span class="text-gray-500 font-medium w-1/3">التدخين</span>
+                            <span class="text-gray-900 font-bold text-lg w-2/3">لا أدخن</span>
+                        </li>
+                        <li class="flex items-center gap-4 border-b border-gray-50 pb-3">
+                            <span class="text-gray-500 font-medium w-1/3">الالتزام الديني</span>
+                            <span class="text-gray-900 font-bold text-lg w-2/3">محافظ ومصلي</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Description block -->
+            <div class="mt-8 border-t border-gray-100 pt-8">
+                <h3 class="text-xl font-bold text-secondary mb-4">نبذة عني ومواصفات الشريكة</h3>
+                <div class="bg-gray-50 p-6 rounded-xl border border-gray-200 text-gray-800 font-medium leading-relaxed shadow-inner">
+                    إنسان هادئ ومستقر مهنياً، أبحث عن فتاة محجبة ذات خلق ودين، تقدر الحياة الزوجية وترغب في بناء أسرة سعيدة قائمة على المودة والرحمة.
+                </div>
+            </div>
+            
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

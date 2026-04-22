@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ar="CREATE MARRIAGE STORY - ZAWAJ QALBEEN" data-en="CREATE MARRIAGE STORY - ZAWAJ QALBEEN">CREATE MARRIAGE STORY - ZAWAJ QALBEEN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#e46d95', secondary: '#a2649a', lightbg: '#f8f9fa' },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased">
+
+    <nav class="w-full glass-header px-6 py-4 fixed top-0 z-50">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="profile.html" class="flex items-center gap-2 text-gray-600 hover:text-primary transition font-bold text-sm">
+                    <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <span data-ar="العودة للملف الشخصي" data-en="Back to profile">العودة للملف الشخصي</span>
+                </a>
+                <a href="read-story.html" class="flex items-center gap-2 text-primary hover:text-secondary transition font-bold text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                    <span data-ar="قراءة القصص" data-en="Read Stories">قراءة القصص</span>
+                </a>
+            </div>
+
+            <span class="text-lg font-bold text-gray-800" data-ar="CREATE MARRIAGE STORY" data-en="CREATE MARRIAGE STORY">CREATE MARRIAGE STORY</span>
+
+            <div class="flex items-center gap-3">
+                <button id="langToggle" class="bg-white border border-gray-200 text-gray-600 hover:text-primary hover:border-primary transition px-3 py-2 rounded-lg font-bold text-sm hover-lift">
+                    EN
+                </button>
+                <a href="index.html" class="text-gray-500 hover:text-primary transition flex flex-col items-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <span class="text-xs mt-1" data-ar="تسجيل خروج" data-en="Sign out">تسجيل خروج</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 pt-28 pb-12">
+        <!-- Story Creation Card -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 mb-8 mt-12 relative shadow-sm">
+            
+            <!-- Header Section -->
+            <div class="text-center mb-8">
+                <div class="w-20 h-20 bg-gradient-to-br from-primary to-secondary rounded-full flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+                <h1 class="text-2xl font-bold text-gray-900 mb-2" data-ar="شارك قصة زواجك" data-en="Share Your Marriage Story">شارك قصة زواجك</h1>
+                <p class="text-gray-600" data-ar="ألهم الآخرين برحلة زواجك الناجحة" data-en="Inspire others with your successful marriage journey">ألهم الآخرين برحلة زواجك الناجحة</p>
+            </div>
+
+            <!-- Story Form -->
+            <form id="storyForm" class="space-y-6">
+                <!-- Couple Information -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2" data-ar="اسمك" data-en="Your Name">اسمك</label>
+                        <input type="text" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="أدخل اسمك" data-placeholder-ar="أدخل اسمك" data-placeholder-en="Enter your name">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2" data-ar="اسم الشريك" data-en="Partner's Name">اسم الشريك</label>
+                        <input type="text" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="أدخل اسم الشريك" data-placeholder-ar="أدخل اسم الشريك" data-placeholder-en="Enter partner's name">
+                    </div>
+                </div>
+
+                <!-- Marriage Date -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-ar="تاريخ الزواج" data-en="Marriage Date">تاريخ الزواج</label>
+                    <input type="date" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                </div>
+
+                <!-- Story Title -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-ar="عنوان القصة" data-en="Story Title">عنوان القصة</label>
+                    <input type="text" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary" placeholder="اختر عنواناً معبراً لقصتك" data-placeholder-ar="اختر عنواناً معبراً لقصتك" data-placeholder-en="Give your story a meaningful title">
+                </div>
+
+                <!-- Story Category -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-ar="فئة القصة" data-en="Story Category">فئة القصة</label>
+                    <select class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+                        <option value="" data-ar="اختر الفئة" data-en="Select category">اختر الفئة</option>
+                        <option value="love-story" data-ar="قصة حب" data-en="Love Story">قصة حب</option>
+                        <option value="arranged-marriage" data-ar="زواج ترتيب" data-en="Arranged Marriage">زواج ترتيب</option>
+                        <option value="online-match" data-ar="تعاون عبر الإنترنت" data-en="Online Match">تعاون عبر الإنترنت</option>
+                        <option value="family-introduction" data-ar="تعارف عائلي" data-en="Family Introduction">تعارف عائلي</option>
+                        <option value="childhood-sweethearts" data-ar="حب من الطفولة" data-en="Childhood Sweethearts">حب من الطفولة</option>
+                    </select>
+                </div>
+
+                <!-- Story Content -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-ar="قصتك" data-en="Your Story">قصتك</label>
+                    <textarea id="storyContent" rows="8" class="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none" placeholder="شارك رحلة زواجك، كيف تعرفتما، التحديات التي واجهتما، وما يجعل علاقتكما مميزة..." data-placeholder-ar="شارك رحلة زواجك، كيف تعرفتما، التحديات التي واجهتما، وما يجعل علاقتكما مميزة..." data-placeholder-en="Share your marriage journey, how you met, challenges you faced, and what makes your relationship special..."></textarea>
+                    <div class="mt-2 text-xs text-gray-500">
+                        <span id="charCount">0</span> / 1000 <span data-ar="حرف" data-en="characters">حرف</span>
+                    </div>
+                </div>
+
+                <!-- Photo Upload -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2" data-ar="إضافة صور (اختياري)" data-en="Add Photos (Optional)">إضافة صور (اختياري)</label>
+                    <div class="border-2 border-dashed border-gray-300 rounded-xl p-6 text-center hover:border-primary transition cursor-pointer" onclick="document.getElementById('photoUpload').click()">
+                        <svg class="w-12 h-12 text-gray-400 mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                        </svg>
+                        <p class="text-sm text-gray-600" data-ar="انقر لرفع الصور" data-en="Click to upload photos">انقر لرفع الصور</p>
+                        <p class="text-xs text-gray-500 mt-1" data-ar="PNG, JPG حتى 5 ميجابايت" data-en="PNG, JPG up to 5MB">PNG, JPG حتى 5 ميجابايت</p>
+                        <input type="file" id="photoUpload" class="hidden" multiple accept="image/*">
+                    </div>
+                    <div id="photoPreview" class="grid grid-cols-3 gap-3 mt-4"></div>
+                </div>
+
+                <!-- Privacy Settings -->
+                <div class="bg-gray-50 p-4 rounded-xl">
+                    <label class="block text-sm font-medium text-gray-700 mb-3" data-ar="إعدادات الخصوصية" data-en="Privacy Settings">إعدادات الخصوصية</label>
+                    <div class="space-y-2">
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="privacy" value="public" checked class="text-primary focus:ring-primary">
+                            <span class="text-sm" data-ar="عام - الجميع يمكنه رؤية هذه القصة" data-en="Public - Everyone can see this story">عام - الجميع يمكنه رؤية هذه القصة</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="privacy" value="members" class="text-primary focus:ring-primary">
+                            <span class="text-sm" data-ar="الأعضاء فقط - فقط المستخدمين المسجلين يمكنهم رؤيتها" data-en="Members only - Only registered users can see">الأعضاء فقط - فقط المستخدمين المسجلين يمكنهم رؤيتها</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer">
+                            <input type="radio" name="privacy" value="private" class="text-primary focus:ring-primary">
+                            <span class="text-sm" data-ar="خاص - فقط أنت يمكن رؤية هذه القصة" data-en="Private - Only you can see this story">خاص - فقط أنت يمكن رؤية هذه القصة</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Tips Section -->
+                <div class="bg-gradient-to-r from-pink-50 to-purple-50 p-4 rounded-xl border border-pink-100">
+                    <h3 class="font-bold text-gray-900 mb-2 flex items-center gap-2">
+                        <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span data-ar="نصائح للكتابة" data-en="Writing Tips">نصائح للكتابة</span>
+                    </h3>
+                    <ul class="text-sm text-gray-700 space-y-1">
+                        <li data-ar="كن صادقاً ومخلصاً حول تجربتك" data-en="Be authentic and honest about your experience">كن صادقاً ومخلصاً حول تجربتك</li>
+                        <li data-ar="اشمل لحظات محددة جعلت علاقتك مميزة" data-en="Include specific moments that made your relationship special">اشمل لحظات محددة جعلت علاقتك مميزة</li>
+                        <li data-ar="شارك التحديات وكيف تغلبت عليها معاً" data-en="Share challenges and how you overcame them together">شارك التحديات وكيف تغلبت عليها معاً</li>
+                        <li data-ar="احترم الجميع واجعلها مناسبة لجميع الفئات" data-en="Keep it respectful and appropriate for all audiences">احترم الجميع واجعلها مناسبة لجميع الفئات</li>
+                    </ul>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-4">
+                    <button type="button" onclick="saveDraft()" class="flex-1 bg-white border border-gray-200 text-gray-700 hover:text-primary hover:border-primary transition px-6 py-3 rounded-xl font-medium hover-lift">
+                        <span data-ar="حفظ المسودة" data-en="Save Draft">حفظ المسودة</span>
+                    </button>
+                    <button type="submit" class="flex-1 bg-gradient-to-r from-primary to-secondary text-white px-6 py-3 rounded-xl font-bold hover:from-primary/90 hover:to-secondary/90 transition hover-lift">
+                        <span data-ar="نشر القصة" data-en="Publish Story">نشر القصة</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Success Stories Preview -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 shadow-sm">
+            <h2 class="text-xl font-bold text-gray-900 mb-6" data-ar="قصص نجاح حديثة" data-en="Recent Success Stories">قصص نجاح حديثة</h2>
+            
+            <div class="space-y-4">
+                <!-- Story Preview 1 -->
+                <div class="bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start gap-4">
+                        <img src="https://i.pravatar.cc/150?img=32" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900">Fatima & Ahmed</h4>
+                                <span data-ar="قصة نجاح" data-en="Success Story">قصة نجاح</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">تعرفا على بعضهما من خلال زواج قلبين والآن متزوجان بسعادة لمدة عامين...</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span data-ar="منذ يومين" data-en="2 days ago">منذ يومين</span>
+                                <span data-ar="245 إعجاب" data-en="245 likes">245 إعجاب</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story Preview 2 -->
+                <div class="bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start gap-4">
+                        <img src="https://i.pravatar.cc/150?img=44" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900">Mariam & Khalid</h4>
+                                <span data-ar="قصة نجاح" data-en="Success Story">قصة نجاح</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">عائلاتنا عرفتنا ببعضنا، واكتشفنا أننا كنا مخصصين لبعضنا البعض...</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span data-ar="منذ أسبوع" data-en="1 week ago">منذ أسبوع</span>
+                                <span data-ar="189 إعجاب" data-en="189 likes">189 إعجاب</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Character counter
+        const storyContent = document.getElementById('storyContent');
+        const charCount = document.getElementById('charCount');
+        
+        storyContent.addEventListener('input', () => {
+            const count = storyContent.value.length;
+            charCount.textContent = count;
+            
+            if (count > 1000) {
+                storyContent.value = storyContent.value.substring(0, 1000);
+                charCount.textContent = 1000;
+            }
+        });
+
+        // Photo upload preview
+        const photoUpload = document.getElementById('photoUpload');
+        const photoPreview = document.getElementById('photoPreview');
+        
+        photoUpload.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files);
+            photoPreview.innerHTML = '';
+            
+            files.forEach((file, index) => {
+                if (file.type.startsWith('image/')) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        const div = document.createElement('div');
+                        div.className = 'relative group';
+                        div.innerHTML = `
+                            <img src="${e.target.result}" class="w-full h-24 object-cover rounded-lg">
+                            <button type="button" onclick="removePhoto(${index})" class="absolute top-1 right-1 bg-red-500 text-white p-1 rounded-full opacity-0 group-hover:opacity-100 transition">
+                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                                </svg>
+                            </button>
+                        `;
+                        photoPreview.appendChild(div);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+        });
+
+        function removePhoto(index) {
+            const files = Array.from(photoUpload.files);
+            files.splice(index, 1);
+            
+            const dt = new DataTransfer();
+            files.forEach(file => dt.items.add(file));
+            photoUpload.files = dt.files;
+            
+            // Recreate preview
+            photoUpload.dispatchEvent(new Event('change'));
+        }
+
+        // Form submission
+        document.getElementById('storyForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Show success message
+            const successMessage = document.createElement('div');
+            successMessage.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-full shadow-lg font-bold z-50 transition-opacity duration-500';
+            successMessage.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span data-ar="تم نشر القصة بنجاح!" data-en="Story published successfully!">تم نشر القصة بنجاح!</span>
+                </div>
+            `;
+            document.body.appendChild(successMessage);
+            
+            // Reset form after delay
+            setTimeout(() => {
+                successMessage.style.opacity = '0';
+                setTimeout(() => {
+                    successMessage.remove();
+                    document.getElementById('storyForm').reset();
+                    charCount.textContent = '0';
+                    photoPreview.innerHTML = '';
+                }, 500);
+            }, 3000);
+        });
+
+        // Save draft function
+        function saveDraft() {
+            const draftMessage = document.createElement('div');
+            draftMessage.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-6 py-3 rounded-full shadow-lg font-bold z-50 transition-opacity duration-500';
+            draftMessage.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V2"></path>
+                    </svg>
+                    <span data-ar="تم حفظ المسودة بنجاح!" data-en="Draft saved successfully!">تم حفظ المسودة بنجاح!</span>
+                </div>
+            `;
+            document.body.appendChild(draftMessage);
+            
+            setTimeout(() => {
+                draftMessage.style.opacity = '0';
+                setTimeout(() => draftMessage.remove(), 500);
+            }, 2000);
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

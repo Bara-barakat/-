@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عن المنصة - زواج قلبين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#e46d95', secondary: '#a2649a', lightbg: '#f8f9fa' },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased">
+    <!-- Simple Navbar -->
+    <nav class="w-full glass-header px-6 py-4 fixed top-0 z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="i.png" alt="Logo" class="h-10 w-auto">
+                <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">زواج قلبين</span>
+            </a>
+            <a href="index.html" class="text-gray-500 hover:text-primary font-bold text-sm transition" data-ar="الصفحة الرئيسية" data-en="Home">الصفحة الرئيسية</a>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <div class="pt-32 pb-16 bg-gradient-to-br from-pink-50 to-purple-50 text-center relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary opacity-5 rounded-full blur-3xl mix-blend-multiply"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 bg-secondary opacity-5 rounded-full blur-3xl mix-blend-multiply"></div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 relative z-10" data-ar="عن زواج قلبين" data-en="About Zawaj Qalbeen">عن منصة زواج قلبين</h1>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto px-4 relative z-10" data-ar="رؤيتنا ورسالتنا لجمع قلوب الناس بالحلال في بيئة آمنة وموثوقة." data-en="Our vision and mission to connect hearts transparently and safely.">رؤيتنا ورسالتنا لجمع قلوب الناس بالحلال في بيئة رقمية آمنة، محترمة، وموثوقة تواكب قيمنا وتطلعاتنا.</p>
+    </div>
+
+    <div class="max-w-4xl mx-auto px-6 py-16">
+        <!-- Vision & Mission -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div class="glass-card p-8 rounded-3xl border border-gray-100">
+                <div class="w-12 h-12 bg-pink-100 rounded-xl flex items-center justify-center text-primary mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-3" data-ar="رؤيتنا" data-en="Our Vision">رؤيتنا</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">أن نكون المنصة الإسلامية الأولى والرائدة في العالم العربي، والتي يثق بها كل باحث عن شريك حياته لبناء أسرة سعيدة قائمة على المودة والرحمة والاستقرار، وذلك من خلال تسخير التكنولوجيا الحديثة لخدمة القيم السامية.</p>
+            </div>
+            
+            <div class="glass-card p-8 rounded-3xl border border-gray-100">
+                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center text-secondary mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-900 mb-3" data-ar="رسالتنا" data-en="Our Mission">رسالتنا</h2>
+                <p class="text-gray-600 leading-relaxed text-sm">توفير بيئة ارتباط جادة وآمنة، تحترم خصوصية مستخدميها وتضمن موثوقيتهم، مع الالتزام التام بالضوابط الشرعية والقواعد الاجتماعية والأخلاقية، لتسهيل عملية التعارف البنّاء وتتويجها بنجاح الزواج المستدام.</p>
+            </div>
+        </div>
+
+        <!-- The Problem We Solve -->
+        <div class="mb-16">
+            <h2 class="text-3xl font-bold text-center text-gray-900 mb-10" data-ar="المشكلة التي نحلها" data-en="The Problem We Solve">لماذا أسسنا هذه المنصة؟</h2>
+            <div class="space-y-4 text-gray-700 leading-loose">
+                <p>لقد لاحظنا أن الكثير من الباحثين عن الزواج في العصر الرقمي يعانون من نقص المنصات التي تلبي احتياجاتهم المزدوجة: التقنية الحديثة والموثوقية المطلقة، مع الالتزام التام بتعاليمنا الإسلامية.</p>
+                <ul class="list-disc list-inside space-y-2 mt-4 marker:text-primary">
+                    <li>صعوبة التحقق من غايات وجدية الطرف الآخر في معظم المنصات المفتوحة.</li>
+                    <li>ضعف الحفاظ على الخصوصية، خاصة للمرأة، وهو ما قمنا بمعالجته عبر خيارات التضليل أو التحكم في عرض الصور.</li>
+                    <li>غياب الفلاتر الدقيقة التي تهم كل مسلم، مثل درجة التدين والصلاة وتفاصيل التوافق الاجتماعية الأخرى.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimal Footer -->
+    <footer class="bg-white py-8 border-t border-gray-100 text-center text-gray-500 text-sm">
+        &copy; 2026 منصة زواج قلبين. جميع الحقوق محفوظة.
+    </footer>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - زواج قلبين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e46d95',
+                        secondary: '#a2649a',
+                        lightbg: '#f8f9fa',
+                    },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    boxShadow: { 'premium': '0 10px 30px -10px rgba(228, 109, 149, 0.3)' }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased overflow-x-hidden">
+    <!-- Background Decor -->
+    <div class="fixed top-[-10%] right-[-10%] w-96 h-96 bg-primary opacity-5 rounded-full blur-3xl -z-10"></div>
+    <div class="fixed bottom-[-10%] left-[-10%] w-[500px] h-[500px] bg-secondary opacity-5 rounded-full blur-3xl -z-10"></div>
+
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <!-- Login Card -->
+        <div class="glass-card relative w-full max-w-md rounded-[2.5rem] p-10 border border-white/50 shadow-premium overflow-hidden">
+            <!-- Decorative circle -->
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-gradient-to-br from-primary to-secondary opacity-10 rounded-full blur-2xl"></div>
+            
+            <div class="text-center mb-8 relative z-10">
+                <a href="index.html" class="inline-block mb-4 hover:scale-105 transition-transform"><img src="i.png" alt="زواج قلبين" class="h-16 mx-auto drop-shadow-sm"></a>
+                <h2 class="text-2xl font-bold text-gray-900" data-ar="مرحباً بك مجدداً" data-en="welcome Back">مرحباً بك مجدداً</h2>
+                <p class="text-gray-500 mt-2 text-sm" data-ar="أدخل رقم هاتفك لتسجيل الدخول بأمان" data-en="Enter your phone number to login securely">أدخل رقم هاتفك لتسجيل الدخول بأمان أو إنشاء حساب جديد.</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="space-y-6 relative z-10">
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 right-0 flex items-center pr-4 text-gray-500 rtl:right-auto rtl:left-0 rtl:pl-4 pointer-events-none">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                        </span>
+                        <input type="tel" dir="ltr" class="w-full bg-white/60 border border-gray-200 text-gray-900 rounded-2xl focus:ring-primary focus:border-primary block p-3.5 pr-12 rtl:pr-3.5 rtl:pl-12 transition-all shadow-sm" placeholder="e.g. +966 50 123 4567" required>
+                    </div>
+                </div>
+
+                <!-- OTP Section (Initially Hidden in real apps, shown for demo) -->
+                <div class="space-y-2 pt-2 border-t border-gray-100 mt-4">
+                    <label class="block text-sm font-semibold text-gray-700" data-ar="رمز التحقق (OTP)" data-en="OTP Code">رمز التحقق (OTP)</label>
+                    <div class="flex gap-2 justify-center" dir="ltr">
+                        <input type="text" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white/60 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary shadow-sm">
+                        <input type="text" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white/60 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary shadow-sm">
+                        <input type="text" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white/60 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary shadow-sm">
+                        <input type="text" maxlength="1" class="w-12 h-14 text-center text-xl font-bold bg-white/60 border border-gray-200 rounded-xl focus:ring-2 focus:ring-primary focus:border-primary shadow-sm">
+                    </div>
+                    <div class="text-center mt-2">
+                        <button type="button" class="text-xs text-secondary font-medium hover:text-primary transition" data-ar="إعادة إرسال الرمز" data-en="Resend Code">إعادة إرسال الرمز (0:59)</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between mt-4 mb-2">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 text-primary focus:ring-primary border-gray-300 rounded" checked>
+                        <span class="text-sm font-semibold text-gray-700" data-ar="تذكرني" data-en="Remember me">تذكرني</span>
+                    </label>
+                </div>
+
+                <a href="discover.html" class="w-full btn-primary hover-lift text-white font-bold rounded-2xl text-lg px-5 py-3.5 text-center shadow-premium block mt-6" data-ar="تسجيل الدخول / استمرار" data-en="Login / Continue">تسجيل الدخول / استمرار</a>
+            </form>
+
+            <div class="mt-8 text-center">
+                <p class="text-sm text-gray-500">
+                    <span data-ar="مستخدم جديد؟" data-en="New User?">مستخدم جديد؟</span> 
+                    <a href="register.html" class="text-primary hover:text-secondary font-bold underline transition" data-ar="أكمل بيانات ملفك" data-en="Complete your profile">أكمل بيانات ملفك</a>
+                </p>
+                <!-- Language Toggle for convenience on login page -->
+                <button id="langToggle" class="mt-4 text-xs font-bold text-gray-400 hover:text-gray-600 transition">EN</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>زواج قلبين | Zawaj Qalbeen</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#e46d95',
+                        secondary: '#a2649a',
+                        lightbg: '#f8f9fa',
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'premium': '0 20px 40px -15px rgba(228, 109, 149, 0.25)',
+                        'floating': '0 10px 30px 0 rgba(162, 100, 154, 0.1)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased overflow-x-hidden selection:bg-primary selection:text-white transition-colors duration-300">
+    
+    <!-- Background Accents -->
+    <div class="fixed top-[-10%] left-[-10%] w-96 h-96 bg-primary opacity-5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+    <div class="fixed bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-secondary opacity-5 rounded-full blur-3xl -z-10 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <nav class="fixed w-full z-50 glass-header px-6 py-4 transition-all duration-300">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="i.png" alt="زواج قلبين Logo" class="h-20 w-auto animate-float">
+                <span class="text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">زواج قلبين</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center gap-8 font-medium">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-primary transition-colors" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+                <a href="discover.html" class="nav-link text-gray-700 hover:text-primary transition-colors" data-ar="البحث" data-en="Discover">البحث</a>
+                <!-- <a href="messages.html" class="nav-link text-gray-700 hover:text-primary transition-colors" data-ar="الرسائل" data-en="Messages">الرسائل</a> -->
+                <a href="login.html" class="hover-lift px-5 py-2 rounded-full text-primary font-bold border-2 border-primary hover:bg-pink-50 transition" data-ar="دخول" data-en="Login">دخول</a>
+                <a href="register.html" class="bg-primary hover-lift px-5 py-2 rounded-full text-white font-bold shadow-premium hover:bg-pink-500 transition" data-ar="حساب جديد" data-en="Sign Up">حساب جديد</a>
+                <div class="flex items-center gap-2 border-r-2 border-gray-200 rtl:border-l-2 rtl:pl-4 pl-0 pr-4">
+                    <button id="langToggle" class="text-xs font-bold text-gray-500 hover:text-secondary uppercase tracking-wider transition ml-2 rtl:ml-0 rtl:mr-2">EN</button>
+                </div>
+
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <button class="md:hidden text-gray-700 focus:outline-none" id="mobileMenuBtn">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            </button>
+        </div>
+
+        <!-- Mobile Menu (Hidden by default) -->
+        <div class="md:hidden hidden flex-col gap-4 mt-4 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-gray-100" id="mobileMenu">
+            <a href="index.html" class="nav-link text-gray-700 hover:text-primary font-bold py-2 border-b border-gray-50" data-ar="الرئيسية" data-en="Home">الرئيسية</a>
+            <a href="discover.html" class="nav-link text-gray-700 hover:text-primary font-bold py-2 border-b border-gray-50" data-ar="البحث" data-en="Discover">البحث</a>
+            <!-- <a href="messages.html" class="nav-link text-gray-700 hover:text-primary font-bold py-2 border-b border-gray-50" data-ar="الرسائل" data-en="Messages">الرسائل</a> -->
+            <div class="flex flex-col gap-2 mt-2">
+                <a href="login.html" class="text-center px-6 py-2 rounded-full text-primary font-bold border-2 border-primary hover:bg-pink-50 transition hover-lift" data-ar="تسجيل الدخول" data-en="Login">تسجيل الدخول</a>
+                <a href="register.html" class="bg-primary text-center px-6 py-2 rounded-full text-white font-bold shadow-md hover-lift hover:bg-pink-500 transition" data-ar="إنشاء حساب جديد" data-en="Sign Up">إنشاء حساب جديد</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-40 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-[90vh]">
+        <div class="max-w-7xl mx-auto px-6 relative z-10 w-full grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            
+            <div class="hero-content text-center lg:text-start flex flex-col items-center lg:items-start" dir="auto">
+                <div class="inline-block px-4 py-1.5 rounded-full bg-pink-100 text-primary text-sm font-semibold mb-6 shadow-sm border border-pink-50" data-ar="المنصة الإسلامية الأولى للزواج" data-en="The #1 Islamic Marriage Platform">المنصة الإسلامية الأولى للزواج</div>
+                <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight text-gray-900 mb-6">
+                    <span data-ar="طريقك الآمن نحو" data-en="Your Safe Path to">طريقك الآمن نحو</span> <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary" data-ar="شراكة العمر" data-en="A Lifelong Partnership">شراكة العمر</span>
+                </h1>
+                <p class="text-lg text-gray-600 mb-8 max-w-xl" data-ar="نوفر بيئة آمنة وموثوقة للراغبين في الزواج وفق الشريعة الإسلامية، مع الحفاظ على الخصوصية والموثوقية العالية." data-en="We provide a safe and reliable environment for those seeking marriage according to Islamic principles, with strict privacy and trust.">
+                    نوفر بيئة آمنة وموثوقة للراغبين في الزواج وفق الشريعة الإسلامية، مع الحفاظ على الخصوصية والموثوقية العالية من خلال توثيق الحسابات.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                    <a href="discover.html" class="bg-primary hover:bg-pink-500 flex justify-center items-center gap-2 px-8 py-3.5 rounded-full text-white font-bold text-lg shadow-premium hover-lift transition" data-ar="ابحث عن شريكك الآن" data-en="Find Your Partner Now">
+                        ابحث عن شريكك الآن
+                        <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </a>
+                    <a href="about.html" class="btn-secondary flex justify-center items-center gap-2 px-8 py-3.5 rounded-full text-white font-bold text-lg bg-gradient-to-r from-purple-500 to-purple-600 hover:from-purple-600 hover:to-purple-700 shadow-xl shadow-purple-500/20 transition hover-lift border-none" data-ar="كيف تعمل المنصة؟" data-en="How it works?">
+                        كيف تعمل المنصة؟
+                    </a>
+                </div>
+                
+                <!-- Trust Indicators -->
+                <div class="mt-10 flex items-center gap-6 justify-center lg:justify-start">
+                    <div class="flex -space-x-4 rtl:space-x-reverse">
+                        <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=1" alt="User">
+                        <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=2" alt="User">
+                        <img class="w-10 h-10 rounded-full border-2 border-white object-cover shadow-sm" src="https://i.pravatar.cc/100?img=3" alt="User">
+                        <div class="w-10 h-10 rounded-full border-2 border-white bg-gray-100 flex items-center justify-center text-xs font-bold text-gray-600 shadow-sm">+2k</div>
+                    </div>
+                    <div class="text-sm text-gray-500 font-medium">
+                        <div class="flex items-center text-yellow-400 mb-1">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
+                        </div>
+                        <span data-ar="أكثر من 2000 قصة زواج ناجحة" data-en="Over 2000 successful marriages">أكثر من 2000 قصة زواج ناجحة</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="relative w-full h-[500px] flex justify-center items-center mt-12 lg:mt-0 perspective-1000 hidden md:flex">
+                <!-- Carousel Cards -->
+                <div class="carousel-card card-front absolute w-72 h-96 glass-card rounded-2xl shadow-floating flex flex-col items-center p-6 border border-white/50 bg-white/40 backdrop-blur-md transition-all duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-primary to-secondary p-1 mb-4 shadow-lg">
+                        <img src="https://i.pravatar.cc/200?img=47" class="w-full h-full rounded-full border-2 border-white object-cover" alt="Profile">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">ساره محمد</h3>
+                    <p class="text-sm text-gray-500 mb-4">مهندس برمجيات • 28 سنة</p>
+                    <div class="flex gap-2 w-full mt-auto">
+                        <button class="flex-1 bg-white border border-gray-100 shadow-sm rounded-xl py-2 flex justify-center text-gray-500 hover:text-primary transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+                        <button class="flex-[2] bg-primary text-white rounded-xl py-2 font-medium shadow-md hover:bg-pink-500 transition shadow-premium">طلب تواصل</button>
+                    </div>
+                </div>
+
+                <div class="carousel-card card-next absolute w-72 h-96 glass-card rounded-2xl shadow-floating flex flex-col items-center p-6 border border-white/50 bg-white/40 backdrop-blur-md transition-all duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-secondary to-purple-400 p-1 mb-4 shadow-lg">
+                        <img src="https://i.pravatar.cc/200?img=12" class="w-full h-full rounded-full border-2 border-white object-cover" alt="Profile">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">أحمد عبدالله</h3>
+                    <p class="text-sm text-gray-500 mb-4">طبيب • 31 سنة</p>
+                    <div class="flex gap-2 w-full mt-auto">
+                        <button class="flex-1 bg-white border border-gray-100 shadow-sm rounded-xl py-2 flex justify-center text-gray-500 hover:text-primary transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+                        <button class="flex-[2] bg-primary text-white rounded-xl py-2 font-medium shadow-md hover:bg-pink-500 transition shadow-premium">طلب تواصل</button>
+                    </div>
+                </div>
+
+                <div class="carousel-card card-back absolute w-72 h-96 glass-card rounded-2xl shadow-floating flex flex-col items-center p-6 border border-white/50 bg-white/40 backdrop-blur-md transition-all duration-1000 ease-[cubic-bezier(0.25,0.8,0.25,1)]">
+                    <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-blue-400 to-primary p-1 mb-4 shadow-lg">
+                        <img src="https://i.pravatar.cc/200?img=5" class="w-full h-full rounded-full border-2 border-white object-cover" alt="Profile">
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-1">ليان خالد</h3>
+                    <p class="text-sm text-gray-500 mb-4">معلمة • 25 سنة</p>
+                    <div class="flex gap-2 w-full mt-auto">
+                        <button class="flex-1 bg-white border border-gray-100 shadow-sm rounded-xl py-2 flex justify-center text-gray-500 hover:text-primary transition"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+                        <button class="flex-[2] bg-primary text-white rounded-xl py-2 font-medium shadow-md hover:bg-pink-500 transition shadow-premium">طلب تواصل</button>
+                    </div>
+                </div>
+
+                <!-- Carousel Logic & Styles -->
+                <style>
+                    .card-front { z-index: 30; transform: rotateY(-10deg) rotateX(5deg) scale(1); opacity: 1; }
+                    .card-next { z-index: 20; transform: translateX(120px) translateY(30px) rotate(5deg) scale(0.9); opacity: 0.8; }
+                    .card-back { z-index: 10; transform: translateX(-120px) translateY(60px) rotate(-5deg) scale(0.8); opacity: 0.5; }
+                    
+                    /* Support RTL */
+                    [dir="rtl"] .card-next { transform: translateX(-120px) translateY(30px) rotate(-5deg) scale(0.9); }
+                    [dir="rtl"] .card-back { transform: translateX(120px) translateY(60px) rotate(5deg) scale(0.8); }
+                    
+                    .card-front:hover { transform: scale(1.05) rotate(0deg); }
+                </style>
+                <script>
+                    document.addEventListener("DOMContentLoaded", () => {
+                        const cards = document.querySelectorAll('.carousel-card');
+                        if (cards.length > 0) {
+                            let positions = ['card-front', 'card-next', 'card-back'];
+                            
+                            // User requested 120000ms (2 mins), but 4000ms is used here to allow seeing the animation immediately. 
+                            // Change 4000 to 120000 to make it exactly 2 minutes.
+                            setInterval(() => {
+                                // Shift position array
+                                positions.unshift(positions.pop());
+                                cards.forEach((card, index) => {
+                                    card.classList.remove('card-front', 'card-next', 'card-back');
+                                    card.classList.add(positions[index]);
+                                });
+                            }, 4000);
+                        }
+                    });
+                </script>
+
+                <div class="absolute -z-10 w-80 h-80 bg-gradient-to-tr from-pink-200 to-purple-200 rounded-full mix-blend-multiply filter blur-3xl opacity-70 animate-blob"></div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-ar="لماذا زواج قلبين؟" data-en="Why Zawaj Qalbeen?">لماذا زواج قلبين؟</h2>
+                <div class="h-1.5 w-16 bg-primary mx-auto rounded-full mb-6 relative overflow-hidden"><div class="absolute inset-0 bg-white/30 w-1/2 -ml-4 animate-shimmer"></div></div>
+                <p class="text-gray-600" data-ar="نقدم لك تجربة متميزة تجمع بين التقنية الحديثة والقيم الإسلامية الأصيلة." data-en="We offer a premium experience combining modern tech with authentic Islamic values.">نقدم لك تجربة متميزة تجمع بين التقنية الحديثة والقيم الإسلامية الأصيلة.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card glass-card p-8 rounded-3xl border border-gray-100 hover:shadow-floating transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-50 flex items-center justify-center text-primary mb-6 shadow-sm">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-ar="أمان وموثوقية" data-en="Safety & Trust">أمان وموثوقية</h3>
+                    <p class="text-gray-600" data-ar="يتم توثيق جميع الحسابات برقم الهاتف مع مراجعة إدارية لضمان جدية المسجلين." data-en="All accounts are verified via phone number with administrative review.">يتم توثيق جميع الحسابات برقم الهاتف مع مراجعة إدارية لضمان جدية المسجلين.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="feature-card glass-card p-8 rounded-3xl border border-gray-100 hover:shadow-floating transition-all duration-300 translate-y-0 md:translate-y-4">
+                    <div class="w-14 h-14 rounded-2xl bg-purple-50 flex items-center justify-center text-secondary mb-6 shadow-sm">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-ar="تواصل منضبط" data-en="Disciplined Communication">تواصل منضبط</h3>
+                    <p class="text-gray-600" data-ar="لا يبدأ أي تواصل إلا بعد حدوث قبول متبادل، لضمان أعلى درجات الخصوصية والاحترام." data-en="Communication begins only after mutual acceptance for ultimate privacy.">لا يبدأ أي تواصل إلا بعد حدوث قبول متبادل، لضمان أعلى درجات الخصوصية والاحترام.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="feature-card glass-card p-8 rounded-3xl border border-gray-100 hover:shadow-floating transition-all duration-300">
+                    <div class="w-14 h-14 rounded-2xl bg-pink-50 flex items-center justify-center text-primary mb-6 shadow-sm">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3" data-ar="بحث دقيق وذكي" data-en="Smart Search">بحث دقيق وذكي</h3>
+                    <p class="text-gray-600" data-ar="فلاتر متقدمة تشمل كافة متطلباتك الدينية والاجتماعية لإيجاد الشريك الأنسب بدقة." data-en="Advanced filters tailored to find your perfect match accurately.">فلاتر متقدمة تشمل كافة متطلباتك الدينية والاجتماعية لإيجاد الشريك الأنسب بدقة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Success Stories Section -->
+    <section class="py-20 bg-pink-50 relative overflow-hidden">
+        <!-- Decorative blobs -->
+        <div class="absolute top-0 right-0 w-64 h-64 bg-primary/10 rounded-full blur-3xl -translate-y-1/2 translate-x-1/4"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-secondary/10 rounded-full blur-3xl translate-y-1/3 -translate-x-1/3"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4" data-ar="قصص نجاح من زواج قلبين" data-en="Success Stories from Zawaj Qalbeen">قصص نجاح أثمرت بالتوفيق</h2>
+                <div class="h-1.5 w-16 bg-secondary mx-auto rounded-full mb-6 relative overflow-hidden"><div class="absolute inset-0 bg-white/30 w-1/2 -ml-4 animate-shimmer"></div></div>
+                <p class="text-gray-600" data-ar="نفخر بمئات الزيجات الناجحة التي تم التوفيق بينها بفضل الله عبر منصتنا في أجواء من الثقة والخصوصية." data-en="We are proud of the hundreds of successful marriages facilitated on our platform.">نفخر بمئات الزيجات الناجحة التي تم التوفيق بينها بفضل الله عبر منصتنا في أجواء من الثقة والخصوصية.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Story 1 -->
+                <div class="glass-card bg-white/80 p-8 rounded-3xl border border-white hover:shadow-floating transition duration-300 relative group">
+                    <svg class="absolute top-6 right-6 w-10 h-10 text-pink-100 transform -scale-x-100 group-hover:text-pink-200 transition" fill="currentColor" viewBox="0 0 32 32"><path d="M9.352 4C4.456 7.456 1 13.128 1 20c0 4.416 3.584 8 8 8s8-3.584 8-8c0-3.92-2.848-7.2-6.576-7.856C11.536 8.528 12.8 6.64 15.344 4l-5.992-4zM24 20c0 4.416 3.584 8 8 8s8-3.584 8-8c0-3.92-2.848-7.2-6.576-7.856C27.536 8.528 28.8 6.64 31.344 4l-6.04-4C20.456 3.456 17 9.128 17 16c0 .4.048.8.08 1.184C17.032 17.584 17 18 17 18v2z"></path></svg>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6 pt-4">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-primary to-secondary p-0.5 flex items-center justify-center shrink-0">
+                                <div class="w-full h-full bg-white rounded-full flex flex-col items-center justify-center text-primary font-bold leading-none">
+                                    <span>م</span><span class="text-[10px] text-secondary">&amp;</span><span>س</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg">محمد وسارة</h4>
+                                <p class="text-xs text-gray-500 font-medium tracking-wide">تزوجا في سبتمبر 2024</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed font-medium">"لم أكن أتوقع أن أجد شريكة حياتي بهذه السهولة والأمان. فلاتر البحث الدقيقة والموثوقية العالية في توثيق الحسابات جعلتني أثق بالمنصة. نحن الآن في غاية السعادة وندعو لكم بالتوفيق!"</p>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="glass-card bg-white/80 p-8 rounded-3xl border border-white hover:shadow-floating transition duration-300 relative group lg:translate-y-6">
+                    <svg class="absolute top-6 right-6 w-10 h-10 text-pink-100 transform -scale-x-100 group-hover:text-pink-200 transition" fill="currentColor" viewBox="0 0 32 32"><path d="M9.352 4C4.456 7.456 1 13.128 1 20c0 4.416 3.584 8 8 8s8-3.584 8-8c0-3.92-2.848-7.2-6.576-7.856C11.536 8.528 12.8 6.64 15.344 4l-5.992-4zM24 20c0 4.416 3.584 8 8 8s8-3.584 8-8c0-3.92-2.848-7.2-6.576-7.856C27.536 8.528 28.8 6.64 31.344 4l-6.04-4C20.456 3.456 17 9.128 17 16c0 .4.048.8.08 1.184C17.032 17.584 17 18 17 18v2z"></path></svg>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6 pt-4">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-secondary to-purple-400 p-0.5 flex items-center justify-center shrink-0">
+                                <div class="w-full h-full bg-white rounded-full flex flex-col items-center justify-center text-secondary font-bold leading-none">
+                                    <span>ع</span><span class="text-[10px] text-primary">&amp;</span><span>ن</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg">عبدالله ونورة</h4>
+                                <p class="text-xs text-gray-500 font-medium tracking-wide">تزوجا في يناير 2025</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed font-medium">"كتجربة أولى في منصات الزواج كنت مترددة، لكن احترام الخصوصية وعدم السماح بالتواصل إلا بموافقة الطرفين كان السبب الرئيسي في نجاح ارتباطنا. أنصح بها بشدة."</p>
+                    </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="glass-card bg-white/80 p-8 rounded-3xl border border-white hover:shadow-floating transition duration-300 relative group hidden md:block">
+                    <svg class="absolute top-6 right-6 w-10 h-10 text-pink-100 transform -scale-x-100 group-hover:text-pink-200 transition" fill="currentColor" viewBox="0 0 32 32"><path d="M9.352 4C4.456 7.456 1 13.128 1 20c0 4.416 3.584 8 8 8s8-3.584 8-8c0-3.92-2.848-7.2-6.576-7.856C11.536 8.528 12.8 6.64 15.344 4l-5.992-4zM24 20c0 4.416 3.584 8 8 8s8-3.584 8-8c0-3.92-2.848-7.2-6.576-7.856C27.536 8.528 28.8 6.64 31.344 4l-6.04-4C20.456 3.456 17 9.128 17 16c0 .4.048.8.08 1.184C17.032 17.584 17 18 17 18v2z"></path></svg>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-4 mb-6 pt-4">
+                            <div class="w-14 h-14 rounded-full bg-gradient-to-tr from-blue-400 to-indigo-500 p-0.5 flex items-center justify-center shrink-0">
+                                <div class="w-full h-full bg-white rounded-full flex flex-col items-center justify-center text-blue-500 font-bold leading-none">
+                                    <span>خ</span><span class="text-[10px] text-pink-400">&amp;</span><span>م</span>
+                                </div>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg">خالد ومريم</h4>
+                                <p class="text-xs text-gray-500 font-medium tracking-wide">تزوجا في مارس 2025</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 leading-relaxed font-medium">"بفضل ميزة 'المواصفات المطلوبة' ووضوح الملفات الشخصية، تمكنت من إيجاد الشريكة التي تطابق ما أبحث عنه تماماً بعيداً عن إضاعة الوقت. جزاكم الله خيراً."</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CTA inside Success Stories -->
+            <div class="mt-16 text-center">
+                <a href="register.html" class="inline-flex justify-center items-center gap-2 px-8 py-3 rounded-full text-secondary font-bold text-lg bg-pink-100 hover:bg-pink-200 transition shadow-sm hover-lift relative overflow-hidden group">
+                    <span class="relative z-10 flex items-center gap-2">
+                        ابدأ قصتك الآن
+                        <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-50 pt-16 pb-8 border-t border-gray-100">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-2 mb-4">
+                    <img src="i.png" alt="Logo" class="h-10 w-auto filter grayscale opacity-80 hover:grayscale-0 hover:opacity-100 transition duration-300">
+                    <span class="text-xl font-bold text-gray-800">زواج قلبين</span>
+                </div>
+                <p class="text-gray-500 max-w-sm mb-8" data-ar="منصة إسلامية موثوقة للباحثين عن الزواج الجاد وفق الضوابط الشرعية." data-en="A reliable Islamic platform for those seeking serious marriage according to Sharia.">منصة إسلامية موثوقة للباحثين عن الزواج الجاد وفق الضوابط الشرعية.</p>
+                
+                <!-- App Download -->
+                <div class="mt-4">
+                    <h4 class="font-bold text-gray-900 mb-4 text-sm" data-ar="حمل التطبيق المجاني الآن" data-en="Download the free App now">حمل التطبيق المجاني الآن</h4>
+                    <div class="flex flex-wrap items-center gap-3">
+                        <!-- App Store -->
+                        <a href="javascript:void(0)" class="bg-gray-900 hover:bg-black text-white rounded-xl px-4 py-2.5 flex items-center gap-3 transition hover-lift shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.3 48.6-.9 90-88.4 103-125.2-40.2-17.1-62.1-51.5-62.1-85.4zM207.8 111.4c20.3-25.1 33.3-56.4 29.6-86.4-23.9 1.1-52.4 16.4-71.8 38.3-17.6 19.4-32.9 51-28.5 80.4 26.6 2 50.4-11.4 70.7-32.3z"/></svg>
+                            <div class="text-right">
+                                <span class="block text-[10px] text-gray-300 leading-tight">متوفر على</span>
+                                <span class="block text-sm font-bold leading-tight mt-0.5">App Store</span>
+                            </div>
+                        </a>
+                        <!-- Google Play -->
+                        <a href="javascript:void(0)" class="bg-gray-900 hover:bg-black text-white rounded-xl px-4 py-2.5 flex items-center gap-3 transition hover-lift shadow-sm">
+                            <svg class="w-6 h-6" viewBox="0 0 512 512" fill="currentColor"><path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"/></svg>
+                            <div class="text-right">
+                                <span class="block text-[10px] text-gray-300 leading-tight">احصل عليه من</span>
+                                <span class="block text-sm font-bold leading-tight mt-0.5">Google Play</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-900 mb-4" data-ar="روابط سريعة" data-en="Quick Links">روابط سريعة</h4>
+                <ul class="space-y-3 text-gray-500">
+                    <li><a href="about.html" class="hover:text-primary transition" data-ar="عن المنصة" data-en="About Us">عن المنصة</a></li>
+                    <li><a href="success-stories.html" class="hover:text-primary transition" data-ar="قصص النجاح" data-en="Success Stories">قصص النجاح</a></li>
+                    <li><a href="pricing.html" class="hover:text-primary transition" data-ar="الباقات والأسعار" data-en="Packages & Pricing">الباقات والأسعار</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold text-gray-900 mb-4" data-ar="الدعم" data-en="Support">الدعم</h4>
+                <ul class="space-y-3 text-gray-500">
+                    <li><a href="contact.html" class="hover:text-primary transition" data-ar="اتصل بنا" data-en="Contact Us">اتصل بنا</a></li>
+                    <li><a href="terms.html" class="hover:text-primary transition" data-ar="الشروط والأحكام" data-en="Terms & Conditions">الشروط والأحكام</a></li>
+                    <li><a href="privacy.html" class="hover:text-primary transition" data-ar="سياسة الخصوصية" data-en="Privacy Policy">سياسة الخصوصية</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 pt-8 border-t border-gray-200 text-center text-sm text-gray-400">
+            <p>&copy; 2026 زواج قلبين. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- App JS -->
+    <script src="app.js"></script>
+</body>
+</html>

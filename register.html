@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إنشاء حساب - زواج قلبين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#e46d95', secondary: '#a2649a', lightbg: '#f8f9fa' },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    boxShadow: { 'premium': '0 10px 30px -10px rgba(228, 109, 149, 0.3)' }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased overflow-x-hidden min-h-screen pb-12">
+    <!-- Navbar simplified for Auth pages -->
+    <nav class="w-full glass-header px-6 py-4 mb-4">
+        <div class="max-w-5xl mx-auto flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="i.png" alt="Logo" class="h-10 w-auto">
+                <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">زواج قلبين</span>
+            </a>
+            <a href="login.html" class="text-sm font-semibold text-gray-600 hover:text-primary transition" data-ar="رجوع لتسجيل الدخول" data-en="Back to Login">رجوع لتسجيل الدخول</a>
+        </div>
+    </nav>
+
+    <div class="max-w-3xl mx-auto px-4 mt-8">
+        <div class="glass-card rounded-[2rem] border border-white/60 shadow-premium p-8 md:p-12">
+            
+            <!-- Wizard Header -->
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-gray-900 mb-3" data-ar="بناء ملفك الشخصي" data-en="Build your Profile">بناء ملفك الشخصي</h2>
+                <p class="text-gray-500" data-ar="أكمل البيانات التالية للبدء في اكتشاف شريك حياتك" data-en="Complete the details below to start discovering your life partner">أكمل البيانات التالية للبدء في اكتشاف شريك حياتك بطريقة آمنة.</p>
+            </div>
+
+            <!-- Steps Indicator -->
+            <!-- <div class="flex items-center justify-center mb-10">
+                <div class="flex items-center w-full max-w-sm">
+                    <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold shadow-md z-10">1</div>
+                    <div class="flex-1 h-1.5 bg-pink-100 -mx-1"></div>
+                    <div class="w-10 h-10 rounded-full bg-pink-100 text-gray-400 flex items-center justify-center font-bold z-10">2</div>
+                    <div class="flex-1 h-1.5 bg-gray-100 -mx-1"></div>
+                    <div class="w-10 h-10 rounded-full bg-gray-100 text-gray-400 flex items-center justify-center font-bold z-10">3</div>
+                </div>
+            </div> -->
+
+            <!-- Registration Form Step 1 -->
+            <form id="registerForm" class="space-y-6">
+                <!-- Generic fields for Step 1 -->
+                <h3 class="text-xl font-bold text-primary mb-4 border-b border-gray-100 pb-2" data-ar="البيانات الأساسية" data-en="Basic Details">البيانات الأساسية</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الاسم (الكامل أو المستعار)" data-en="Name (Full or Nickname)">الاسم (الكامل أو المستعار)</label>
+                        <input type="text" class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="البريد الإلكتروني (اختياري)" data-en="Email (Optional)">البريد الإلكتروني (اختياري)</label>
+                        <input type="email" class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" dir="ltr">
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الجنس" data-en="Gender">الجنس</label>
+                        <select id="genderSelect" onchange="const hc = document.getElementById('hijabContainer'); if(hc) hc.style.display = this.value === 'female' ? 'block' : 'none';" class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                            <option value="male" data-ar="رجل" data-en="Male">رجل</option>
+                            <option value="female" data-ar="امرأة" data-en="Female">امرأة</option>
+                        </select>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="العمر" data-en="Age">العمر <span class="text-xs text-primary">(يجب أن تكون 18 سنة فأكثر)</span></label>
+                        <input type="number" min="18" max="90" class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الديانة " data-en="Religion">الديانة / التوجه الديني</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                            <option value="muslim_sunni" data-ar="مسلم" data-en="Muslim (Sunni)">مسلم</option>
+                            <option value="muslim_sunni" data-ar="مسيحي" data-en="Christian">مسيحي</option>
+
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الحالة الاجتماعية" data-en="Marital Status">الحالة الاجتماعية</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                            <option value="single" data-ar="أعزب / عزباء" data-en="Single">أعزب / عزباء</option>
+                            <option value="married" data-ar="متزوج(ة)" data-en="Married">متزوج(ة)</option>
+                            <option value="divorced" data-ar="مطلق(ة)" data-en="Divorced">مطلق(ة)</option>
+                            <option value="widow" data-ar="أرمل(ة)" data-en="Widow">أرمل(ة)</option>
+                        </select>
+                    </div>
+
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="هل يوجد اطفال " data-en="Marital Status">هل يوجد اطفال</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                            <option value="single" data-ar="نعم" data-en="Single">نعم</option>
+                            <option value="married" data-ar="لا" data-en="Married">لا</option>
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="بلد الإقامة" data-en="Country of Residence">بلد الإقامة الحالي</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                            <option value="saudi" data-ar="السعودية" data-en="Saudi Arabia">السعودية</option>
+                            <option value="egypt" data-ar="مصر" data-en="Egypt">مصر</option>
+                            <!-- other options -->
+                        </select>
+                    </div>
+
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="حالة المواطنة/الإقامة" data-en="Residency Status">  الجنسية</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                            <option value="citizen" data-ar="مصرى" data-en="Citizen">مصرى</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block text-sm font-semibold text-gray-700" data-ar="نيه الزواج خلال   " data-en="Phone Number">نيه الزواج خلال </label>
+                    <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                        <option value="single" data-ar="أقل من 6 شهور" data-en="Single">أقل من 6 شهور</option>
+                        <option value="married" data-ar="من 6 شهور الى سنه" data-en="Married">من 6 شهور الى سنه</option>
+                        <option value="divorced" data-ar="من سنه الى سنتين" data-en="Divorced">من سنه الى سنتين</option>
+                        <option value="widow" data-ar="أكثر من سنتين" data-en="Widow">أكثر من سنتين</option>
+                    </select>
+                </div>
+
+                <h3 class="text-xl font-bold text-primary mt-10 mb-4 border-b border-gray-100 pb-2" data-ar="التفاصيل الشخصية والمظهر" data-en="Personal Details & Appearance">التفاصيل الشخصية والمظهر</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Photo -->
+                    <div class="space-y-2 col-span-1 md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="صورة شخصية" data-en="Profile Picture">صورة شخصية</label>
+                        <div class="flex items-center gap-4">
+                            <div class="w-16 h-16 rounded-full bg-gray-50 border-2 border-dashed border-gray-300 flex items-center justify-center text-gray-400 overflow-hidden">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path></svg>
+                            </div>
+                            <input type="file" accept="image/*" class="text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-pink-50 file:text-primary hover:file:bg-pink-100 transition cursor-pointer border border-gray-100 rounded-full w-full">
+                        </div>
+                    </div>
+                    <!-- Phone Number -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="رقم الهاتف" data-en="Phone Number">رقم الهاتف <span class="text-xs text-primary font-normal">(للتوثيق السري)</span></label>
+                        <input type="tel" dir="ltr" class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required placeholder="+966 50 000 0000">
+                    </div>
+                    <!-- Profession -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="المهنة الحالية" data-en="Current Profession">المهنة الحالية</label>
+                        <input type="text" class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required placeholder="مثال: مهندس برمجيات، طيار، طبيب...">
+                    </div>
+                    <!-- Height -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الطول (سم)" data-en="Height (cm)">الطول (سم)</label>
+                        <input type="number" min="100" max="250" class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" placeholder="170">
+                    </div>
+                    <!-- Weight -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الوزن (كج)" data-en="Weight (kg)">الوزن (كج)</label>
+                        <input type="number" min="40" max="200" class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" placeholder="65">
+                    </div>
+                    <!-- Smoker -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="التدخين" data-en="Smoking Status">التدخين</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm">
+                            <option value="no" data-ar="غير مدخن" data-en="Non-smoker">غير مدخن</option>
+                            <option value="yes" data-ar="مدخن" data-en="Smoker">مدخن</option>
+                            <option value="sometimes" data-ar="أحياناً / شيشة" data-en="Sometimes / Hookah">أحياناً / شيشة</option>
+                        </select>
+                    </div>
+                    <!-- Drugs & Alcohol -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الكحول أو المخدرات" data-en="Alcohol or Drugs">المشروبات الكحولية أو المخدرات</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm" required>
+                            <option value="no" data-ar="لا، مطلقاً (الحمد لله)" data-en="No, never">لا، مطلقاً (الحمد لله)</option>
+                            <option value="yes" data-ar="نعم" data-en="Yes">نعم</option>
+                        </select>
+                    </div>
+                    <!-- Hijab (Dynamic) -->
+                    <div class="space-y-2" id="hijabContainer" style="display: none;">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الحجاب" data-en="Hijab Status">الحجاب</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm">
+                            <option value="yes" data-ar="محجبة" data-en="Hijabi">محجبة</option>
+                            <option value="niqab" data-ar="منتقبة" data-en="Niqabi">منتقبة</option>
+                            <option value="no" data-ar="غير محجبة" data-en="Non-hijabi">غير محجبة</option>
+                        </select>
+                    </div>
+                    <!-- Hobbies -->
+                    <div class="space-y-2 col-span-1 md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الهوايات والاهتمامات" data-en="Hobbies and Interests">الهوايات والاهتمامات</label>
+                        <textarea class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm resize-none" rows="2" placeholder="القراءة, السفر, الرياضة... أضف اهتماماتك تفصلها فاصلة"></textarea>
+                    </div>
+                </div>
+
+                <!-- Partner Preferences -->
+                <h3 class="text-xl font-bold text-primary mt-10 mb-4 border-b border-gray-100 pb-2" data-ar="التفضيلات في شريك الحياة" data-en="Partner Preferences">المواصفات المطلوبة في شريك الحياة</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الطول المفضل" data-en="Preferred Height">الطول المفضل (تقريباً)</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm">
+                            <option value="any">لا يهم</option>
+                            <option value="short">قصير نسبياً (أقل من 160)</option>
+                            <option value="medium">متوسط (160 - 175)</option>
+                            <option value="tall">طويل (أكثر من 175)</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="الوزن المفضل" data-en="Preferred Weight">الوزن المفضل أو البنية</label>
+                        <select class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm">
+                            <option value="any">لا يهم</option>
+                            <option value="slim">نحيف / رياضي</option>
+                            <option value="average">متوسط / متناسق</option>
+                            <option value="curvy">ممتلئ بعض الشيء</option>
+                        </select>
+                    </div>
+                    <div class="space-y-2 col-span-1 md:col-span-2">
+                        <label class="block text-sm font-semibold text-gray-700" data-ar="مواصفات إضافية مرغوبة" data-en="Other desired traits">مواصفات إضافية مرغوبة</label>
+                        <textarea class="w-full bg-white border border-gray-200 text-gray-900 rounded-xl focus:ring-primary focus:border-primary block p-3 shadow-sm resize-none" rows="2" placeholder="أكتب أي مواصفات أو اشتراطات أخرى تبحث عنها في الشريك..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Terms and Agreements -->
+                <div class="mt-8 space-y-3 bg-pink-50/50 p-6 rounded-2xl border border-pink-100">
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" class="mt-1 w-5 h-5 text-primary focus:ring-primary border-gray-300 rounded" required>
+                        <span class="text-sm text-gray-600">أوافق على <a href="terms.html" class="text-primary hover:underline font-bold">الشروط والأحكام</a> و<a href="privacy.html" class="text-primary hover:underline font-bold">سياسة الخصوصية</a>.</span>
+                    </label>
+                    <label class="flex items-start gap-3 cursor-pointer">
+                        <input type="checkbox" class="mt-1 w-5 h-5 text-primary focus:ring-primary border-gray-300 rounded" required>
+                        <span class="text-sm text-gray-600 font-bold">أتعهد أمام الله سبحانه وتعالى أن بياناتي صحيحة، وغايتي هي الزواج الشرعي الجاد، ولن أستخدم المنصة لأي غرض آخر يخالف الشريعة أو الآداب العامة.</span>
+                    </label>
+                </div>
+
+                <div class="mt-10 flex justify-between border-t border-gray-100 pt-6">
+                    <button type="button" class="px-6 py-3 rounded-xl border border-gray-200 text-gray-500 font-bold hover:bg-gray-50 transition" data-ar="إلغاء" data-en="Cancel">إلغاء</button>
+                    <a href="discover.html" class="px-8 py-3 rounded-xl bg-primary text-white font-bold shadow-md hover-lift transition flex items-center gap-2" data-ar="انهاء" data-en="Finish">
+                        انهاء
+                        <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

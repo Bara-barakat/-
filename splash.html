@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جاري التحميل - زواج قلبين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#e46d95', secondary: '#a2649a' },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-15px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .splash-gradient {
+            background: linear-gradient(135deg, #e46d95 0%, #a2649a 100%);
+        }
+        .progress-bar-fill {
+            animation: fillBar 2.5s ease-in-out forwards;
+        }
+        @keyframes fillBar {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="splash-gradient h-screen w-screen flex flex-col justify-center items-center overflow-hidden font-sans text-white transition-opacity duration-500">
+
+    <!-- Glowing effect behind logo for a premium look -->
+    <div class="absolute w-72 h-72 bg-white rounded-full mix-blend-overlay filter blur-3xl opacity-20 animate-pulse-fast"></div>
+
+    <div class="z-10 flex flex-col items-center">
+        <!-- Animated Container & Logo -->
+        <div class="w-32 h-32 bg-white/20 backdrop-blur-md rounded-[2rem] p-4 shadow-2xl animate-float mb-8 border border-white/40 flex items-center justify-center relative">
+            <img src="i.png" alt="Logo" class="w-24 h-auto drop-shadow-md">
+            
+            <!-- Heart decoration floating icon -->
+            <svg class="absolute -top-3 -right-3 w-8 h-8 text-pink-200 animate-bounce drop-shadow-md" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+        </div>
+
+        <!-- Typography with sequential fade up -->
+        <h1 class="text-4xl md:text-5xl font-extrabold mb-3 tracking-wide fade-in-up drop-shadow-md" style="animation-delay: 0.2s;">زواج قلبين</h1>
+        <p class="text-pink-100 text-lg md:text-xl font-medium fade-in-up drop-shadow-sm" style="animation-delay: 0.5s;">طريقك الآمن نحو شراكة العمر...</p>
+
+        <!-- Loading Progress Bar -->
+        <div class="mt-14 w-64 h-2 bg-black/20 rounded-full overflow-hidden fade-in-up shadow-inner relative" style="animation-delay: 0.8s;">
+            <div class="absolute top-0 left-0 h-full bg-white rounded-full progress-bar-fill shadow-[0_0_15px_rgba(255,255,255,0.9)]"></div>
+        </div>
+    </div>
+
+    <!-- Redirection Logic (Like a Native App) -->
+    <script>
+        // Start fade out sequence at 3 seconds, then navigate to main page
+        setTimeout(() => {
+            document.body.style.opacity = '0';
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 500); // 500ms delay to allow fade out to finish before redirect
+        }, 3000);
+    </script>
+</body>
+</html>

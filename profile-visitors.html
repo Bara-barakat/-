@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ar="من زار بروفايلي - زواج قلبين" data-en="Who Visited My Profile - Zawaj Qalbeen">من زار بروفايلي - زواج قلبين</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#e46d95', secondary: '#a2649a', lightbg: '#f8f9fa' },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased">
+
+    <nav class="w-full glass-header px-6 py-4 fixed top-0 z-50">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <a href="profile.html" class="flex items-center gap-2 text-gray-600 hover:text-primary transition font-bold text-sm">
+                <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                <span data-ar="العودة للملف الشخصي" data-en="Back to profile">العودة للملف الشخصي</span>
+            </a>
+
+            <span class="text-lg font-bold text-gray-800" data-ar="زوار الملف الشخصي" data-en="Profile Visitors">زوار الملف الشخصي</span>
+
+            <div class="flex items-center gap-3">
+                <button id="langToggle" class="bg-white border border-gray-200 text-gray-600 hover:text-primary hover:border-primary transition px-3 py-2 rounded-lg font-bold text-sm hover-lift">
+                    EN
+                </button>
+                <a href="index.html" class="text-gray-500 hover:text-primary transition flex flex-col items-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <span class="text-xs mt-1" data-ar="Sign out" data-en="Sign out">Sign out</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 pt-28 pb-12">
+        <!-- Statistics Card -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 mb-8 mt-12 relative shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                <div class="bg-gradient-to-br from-pink-50 to-purple-50 p-6 rounded-xl border border-pink-100">
+                    <div class="text-3xl font-bold text-primary mb-2">247</div>
+                    <div class="text-sm text-gray-600 font-medium" data-ar="إجمالي الزوار" data-en="Total visitors">إجمالي الزوار</div>
+                </div>
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-6 rounded-xl border border-blue-100">
+                    <div class="text-3xl font-bold text-blue-600 mb-2">38</div>
+                    <div class="text-sm text-gray-600 font-medium" data-ar="هذا الأسبوع" data-en="This week">هذا الأسبوع</div>
+                </div>
+                <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100">
+                    <div class="text-3xl font-bold text-green-600 mb-2">12</div>
+                    <div class="text-sm text-gray-600 font-medium" data-ar="اليوم" data-en="Today">اليوم</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-2 mb-6 shadow-sm">
+            <div class="flex flex-wrap gap-2">
+                <button onclick="filterVisitors('all')" class="filter-btn active px-6 py-3 rounded-xl font-medium text-sm transition-all" data-filter="all">
+                    <span data-ar="جميع الزوار" data-en="All visitors">جميع الزوار</span>
+                </button>
+                <button onclick="filterVisitors('today')" class="filter-btn px-6 py-3 rounded-xl font-medium text-sm transition-all" data-filter="today">
+                    <span data-ar="اليوم" data-en="Today">اليوم</span>
+                </button>
+                <button onclick="filterVisitors('week')" class="filter-btn px-6 py-3 rounded-xl font-medium text-sm transition-all" data-filter="week">
+                    <span data-ar="هذا الأسبوع" data-en="This week">هذا الأسبوع</span>
+                </button>
+                <button onclick="filterVisitors('month')" class="filter-btn px-6 py-3 rounded-xl font-medium text-sm transition-all" data-filter="month">
+                    <span data-ar="هذا الشهر" data-en="This month">هذا الشهر</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Visitors List -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 shadow-sm">
+            <h3 class="text-xl font-bold text-gray-900 mb-6 flex items-center gap-3">
+                <span class="p-2 bg-purple-50 rounded-lg text-secondary">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                    </svg>
+                </span>
+                <span data-ar="زوار الملف الشخصي المؤخرين" data-en="Recent Profile Visitors">زوار الملف الشخصي المؤخرين</span>
+            </h3>
+
+            <div class="space-y-4" id="visitorsList">
+                <!-- Visitor Card 1 -->
+                <div class="visitor-item bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover-lift" data-time="today">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                            <img src="https://i.pravatar.cc/150?img=1" class="w-full h-full object-cover" alt="Visitor">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 truncate">Mohammed Ali</h4>
+                                <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium" data-ar="متصل" data-en="Online">متصل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-2" data-ar="32 سنة الرياض، المملكة العربية السعودية" data-en="32 years old Riyadh, Saudi Arabia">32 سنة الرياض، المملكة العربية السعودية</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span data-ar="منذ ساعتين" data-en="2 hours ago">منذ ساعتين</span>
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <span data-ar="3 زيارات" data-en="3 visits">3 زيارات</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition" data-ar="عرض الملف الشخصي" data-en="View Profile">عرض الملف الشخصي</button>
+                            <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition" data-ar="إرسال رسالة" data-en="Send Message">إرسال رسالة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visitor Card 2 -->
+                <div class="visitor-item bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover-lift" data-time="today">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                            <img src="https://i.pravatar.cc/150?img=3" class="w-full h-full object-cover" alt="Visitor">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 truncate">Ahmed Hassan</h4>
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full font-medium" data-ar="غير متصل" data-en="Offline">غير متصل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-2" data-ar="28 سنة جدة، المملكة العربية السعودية" data-en="28 years old Jeddah, Saudi Arabia">28 سنة جدة، المملكة العربية السعودية</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span data-ar="منذ 5 ساعات" data-en="5 hours ago">منذ 5 ساعات</span>
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <span data-ar="زيارة واحدة" data-en="First visit">زيارة واحدة</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition" data-ar="عرض الملف الشخصي" data-en="View Profile">عرض الملف الشخصي</button>
+                            <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition" data-ar="إرسال رسالة" data-en="Send Message">إرسال رسالة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visitor Card 3 -->
+                <div class="visitor-item bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover-lift" data-time="week">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                            <img src="https://i.pravatar.cc/150?img=5" class="w-full h-full object-cover" alt="Visitor">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 truncate">Khalid Salem</h4>
+                                <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium" data-ar="متصل" data-en="Online">متصل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-2" data-ar="35 سنة الدمام، المملكة العربية السعودية" data-en="35 years old Dammam, Saudi Arabia">35 سنة الدمام، المملكة العربية السعودية</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span data-ar="أمس" data-en="Yesterday">أمس</span>
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <span data-ar="5 زيارات" data-en="5 visits">5 زيارات</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition" data-ar="عرض الملف الشخصي" data-en="View Profile">عرض الملف الشخصي</button>
+                            <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition" data-ar="إرسال رسالة" data-en="Send Message">إرسال رسالة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visitor Card 4 -->
+                <div class="visitor-item bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover-lift" data-time="week">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                            <img src="https://i.pravatar.cc/150?img=8" class="w-full h-full object-cover" alt="Visitor">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 truncate">Fahad Mohammed</h4>
+                                <span class="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded-full font-medium" data-ar="غير متصل" data-en="Offline">غير متصل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-2" data-ar="30 سنة مكة المكرمة، المملكة العربية السعودية" data-en="30 years old Mecca, Saudi Arabia">30 سنة مكة المكرمة، المملكة العربية السعودية</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span data-ar="منذ 3 أيام" data-en="3 days ago">منذ 3 أيام</span>
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <span data-ar="زيارتان" data-en="2 visits">زيارتان</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition" data-ar="عرض الملف الشخصي" data-en="View Profile">عرض الملف الشخصي</button>
+                            <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition" data-ar="إرسال رسالة" data-en="Send Message">إرسال رسالة</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visitor Card 5 -->
+                <div class="visitor-item bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition-all cursor-pointer hover-lift" data-time="month">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 rounded-full overflow-hidden bg-gray-100 flex-shrink-0">
+                            <img src="https://i.pravatar.cc/150?img=12" class="w-full h-full object-cover" alt="Visitor">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900 truncate">Yousef Omar</h4>
+                                <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium" data-ar="متصل" data-en="Online">متصل</span>
+                            </div>
+                            <p class="text-sm text-gray-500 mb-2" data-ar="29 سنة المدينة المنورة، المملكة العربية السعودية" data-en="29 years old Medina, Saudi Arabia">29 سنة المدينة المنورة، المملكة العربية السعودية</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                    <span data-ar="منذ أسبوع" data-en="1 week ago">منذ أسبوع</span>
+                                </span>
+                                <span class="flex items-center gap-1">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <span data-ar="زيارة واحدة" data-en="First visit">زيارة واحدة</span>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-2">
+                            <button class="bg-primary text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-primary/90 transition" data-ar="عرض الملف الشخصي" data-en="View Profile">عرض الملف الشخصي</button>
+                            <button class="bg-gray-100 text-gray-700 px-4 py-2 rounded-lg text-sm font-medium hover:bg-gray-200 transition" data-ar="إرسال رسالة" data-en="Send Message">إرسال رسالة</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-8">
+                <button class="bg-white border border-gray-200 text-gray-700 hover:text-primary hover:border-primary transition px-8 py-3 rounded-xl font-medium text-sm hover-lift" data-ar="تحميل المزيد من الزوار" data-en="Load More Visitors">تحميل المزيد من الزوار</button>
+            </div>
+        </div>
+
+        <!-- Premium Promotion -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 mt-8 relative shadow-sm overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-full -mr-16 -mt-16 opacity-50"></div>
+            <div class="relative z-10">
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="p-3 bg-gradient-to-br from-yellow-400 to-orange-400 rounded-xl text-white">
+                        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"></path>
+                        </svg>
+                    </span>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900" data-ar="ترقية إلى بريميوم" data-en="Upgrade to Premium">ترقية إلى بريميوم</h3>
+                        <p class="text-sm text-gray-600" data-ar="شاهد من زار ملفك الشخصي واحصل على المزيد من الميزات" data-en="See who viewed your profile and get more features">شاهد من زار ملفك الشخصي واحصل على المزيد من الميزات</p>
+                    </div>
+                </div>
+                <ul class="space-y-2 mb-6 text-sm text-gray-700">
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span data-ar="مشاهدة غير محدودة للملفات الشخصية" data-en="Unlimited profile views">مشاهدة غير محدودة للملفات الشخصية</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span data-ar="تحليلات متقدمة للزوار" data-en="Advanced visitor analytics">تحليلات متقدمة للزوار</span>
+                    </li>
+                    <li class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        <span data-ar="شاهد من أعجب بملفك الشخصي" data-en="See who liked your profile">شاهد من أعجب بملفك الشخصي</span>
+                    </li>
+                </ul>
+                <button class="w-full bg-gradient-to-r from-yellow-400 to-orange-400 text-white px-6 py-3 rounded-xl font-bold hover:from-yellow-500 hover:to-orange-500 transition hover-lift">
+                    <span data-ar="ترقية الآن" data-en="Upgrade Now">ترقية الآن</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filter functionality
+        function filterVisitors(filter) {
+            const visitorItems = document.querySelectorAll('.visitor-item');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            
+            // Update active button
+            filterBtns.forEach(btn => {
+                btn.classList.remove('active', 'bg-primary', 'text-white');
+                btn.classList.add('bg-white', 'text-gray-600');
+            });
+            
+            const activeBtn = document.querySelector(`[data-filter="${filter}"]`);
+            activeBtn.classList.remove('bg-white', 'text-gray-600');
+            activeBtn.classList.add('bg-primary', 'text-white');
+            
+            // Filter visitors
+            visitorItems.forEach(item => {
+                const itemTime = item.getAttribute('data-time');
+                
+                if (filter === 'all') {
+                    item.style.display = 'block';
+                } else if (filter === 'today' && itemTime === 'today') {
+                    item.style.display = 'block';
+                } else if (filter === 'week' && (itemTime === 'today' || itemTime === 'week')) {
+                    item.style.display = 'block';
+                } else if (filter === 'month') {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Initialize filter buttons
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            filterBtns.forEach(btn => {
+                if (btn.getAttribute('data-filter') === 'all') {
+                    btn.classList.add('bg-primary', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-gray-600');
+                }
+            });
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

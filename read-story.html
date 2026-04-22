@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-ar="READ MARRIAGE STORY - ZAWAJ QALBEEN" data-en="READ MARRIAGE STORY - ZAWAJ QALBEEN">READ MARRIAGE STORY - ZAWAJ QALBEEN</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#e46d95', secondary: '#a2649a', lightbg: '#f8f9fa' },
+                    fontFamily: { sans: ['Tajawal', 'sans-serif'] },
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-lightbg text-gray-800 font-sans antialiased">
+
+    <nav class="w-full glass-header px-6 py-4 fixed top-0 z-50">
+        <div class="max-w-4xl mx-auto flex items-center justify-between">
+            <div class="flex items-center gap-4">
+                <a href="create-story.html" class="flex items-center gap-2 text-gray-600 hover:text-primary transition font-bold text-sm">
+                    <svg class="w-5 h-5 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                    </svg>
+                    <span data-ar="العودة لإنشاء قصة" data-en="Back to create story">العودة لإنشاء قصة</span>
+                </a>
+                <a href="profile.html" class="flex items-center gap-2 text-primary hover:text-secondary transition font-bold text-sm">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <span data-ar="الملف الشخصي" data-en="Profile">الملف الشخصي</span>
+                </a>
+            </div>
+
+            <span class="text-lg font-bold text-gray-800" data-ar="READ MARRIAGE STORY" data-en="READ MARRIAGE STORY">READ MARRIAGE STORY</span>
+
+            <div class="flex items-center gap-3">
+                <button id="langToggle" class="bg-white border border-gray-200 text-gray-600 hover:text-primary hover:border-primary transition px-3 py-2 rounded-lg font-bold text-sm hover-lift">
+                    EN
+                </button>
+                <a href="index.html" class="text-gray-500 hover:text-primary transition flex flex-col items-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                    <span class="text-xs mt-1" data-ar="تسجيل خروج" data-en="Sign out">تسجيل خروج</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 pt-28 pb-12">
+        <!-- Story Header -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 mb-8 mt-12 relative shadow-sm">
+            
+            <!-- Couple Information -->
+            <div class="flex items-center gap-4 mb-6">
+                <div class="flex -space-x-4">
+                    <img src="https://i.pravatar.cc/150?img=32" class="w-16 h-16 rounded-full border-4 border-white object-cover">
+                    <img src="https://i.pravatar.cc/150?img=33" class="w-16 h-16 rounded-full border-4 border-white object-cover">
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-gray-900 mb-1">Fatima & Ahmed</h1>
+                    <div class="flex items-center gap-3 text-sm text-gray-600">
+                        <span class="flex items-center gap-1">
+                            <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span data-ar="تزوجا: 15 مارس 2022" data-en="Married: March 15, 2022">تزوجا: 15 مارس 2022</span>
+                        </span>
+                        <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full font-medium" data-ar="قصة نجاح" data-en="Success Story">قصة نجاح</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Story Title and Category -->
+            <div class="mb-6">
+                <h2 class="text-xl font-bold text-gray-900 mb-2" data-ar="من التعاون عبر الإنترنت إلى الحب الأبدي" data-en="From Online Match to Eternal Love">من التعاون عبر الإنترنت إلى الحب الأبدي</h2>
+                <div class="flex items-center gap-4 text-sm text-gray-600">
+                    <span class="bg-pink-50 text-pink-700 px-3 py-1 rounded-full text-xs font-medium" data-ar="تعاون عبر الإنترنت" data-en="Online Match">تعاون عبر الإنترنت</span>
+                    <span data-ar="منشورة منذ يومين" data-en="Published 2 days ago">منشورة منذ يومين</span>
+                    <span class="flex items-center gap-1">
+                        <svg class="w-4 h-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                        </svg>
+                        <span data-ar="245 إعجاب" data-en="245 likes">245 إعجاب</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Story Stats -->
+            <div class="grid grid-cols-3 gap-4 bg-gradient-to-r from-pink-50 to-purple-50 p-4 rounded-xl border border-pink-100">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-primary">2</div>
+                    <div class="text-xs text-gray-600" data-ar="سنوات معاً" data-en="Years Together">سنوات معاً</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-secondary">245</div>
+                    <div class="text-xs text-gray-600" data-ar="نقاط إلهام" data-en="Inspiration Points">نقاط إلهام</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-green-600">89</div>
+                    <div class="text-xs text-gray-600" data-ar="تعليقات" data-en="Comments">تعليقات</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Content -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 mb-8 shadow-sm">
+            <div class="prose prose-lg max-w-none">
+                <h3 class="text-xl font-bold text-gray-900 mb-4" data-ar="رحلتنا" data-en="Our Journey">رحلتنا</h3>
+                
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    It all started with a simple swipe right on Zawaj Qalbeen. I was skeptical about online marriage platforms, but something about Ahmed's profile caught my attention. His smile was genuine, and his values aligned perfectly with what I was looking for in a life partner.
+                </p>
+
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    We started chatting, and our conversations flowed naturally. We talked about everything - our dreams, our families, our fears, and our hopes for the future. Within two weeks, we knew we had something special. Ahmed proposed meeting in person, and I agreed, feeling both nervous and excited.
+                </p>
+
+                <h4 class="text-lg font-bold text-gray-900 mb-3" data-ar="اللقاء الأول" data-en="The First Meeting">اللقاء الأول</h4>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Our first meeting was at a cozy café in Riyadh. I arrived early, my heart racing with anticipation. When Ahmed walked in, he was even more charming in person than in his photos. We talked for hours, losing track of time as we shared stories and laughed together. By the end of the meeting, I knew this was the man I wanted to spend my life with.
+                </p>
+
+                <h4 class="text-lg font-bold text-gray-900 mb-3" data-ar="موافقة العائلة" data-en="Family Approval">موافقة العائلة</h4>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Introducing Ahmed to my family was nerve-wracking, but they immediately saw what I saw - a kind, respectful, and ambitious man who truly cared for me. His family welcomed me with open arms, and within two months, our families were discussing marriage arrangements.
+                </p>
+
+                <h4 class="text-lg font-bold text-gray-900 mb-3" data-ar="حفل الزفاف" data-en="The Wedding">حفل الزفاف</h4>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Our wedding day was magical, surrounded by loving family and friends. As I stood across from Ahmed, reciting our vows, I couldn't help but reflect on how a simple decision to try Zawaj Qalbeen had led me to my soulmate. The platform didn't just help us find each other; it helped us find our forever.
+                </p>
+
+                <h4 class="text-lg font-bold text-gray-900 mb-3" data-ar="الحياة بعد الزواج" data-en="Life After Marriage">الحياة بعد الزواج</h4>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    Two years into our marriage, and life is more beautiful than I ever imagined. Ahmed is not just my husband; he's my best friend, my confidant, and my biggest supporter. We support each other's dreams, navigate challenges together, and celebrate every small victory as a team.
+                </p>
+
+                <h4 class="text-lg font-bold text-gray-900 mb-3" data-ar="نصيحة للآخرين" data-en="Advice for Others">نصيحة للآخرين</h4>
+                <p class="text-gray-700 leading-relaxed mb-6">
+                    To anyone still searching for their soulmate, I say this: don't lose hope, and don't be afraid to try new ways of meeting people. Zawaj Qalbeen worked for us because it connected us based on values, faith, and genuine compatibility. Be patient, be authentic, and trust that Allah has someone special planned for you.
+                </p>
+
+                <div class="bg-gradient-to-r from-pink-50 to-purple-50 p-6 rounded-xl border border-pink-100 mt-8">
+                    <p class="text-gray-700 italic text-center">
+                        "Love is not about finding the right person, but about creating the right relationship. It's not about how much love you have in the beginning, but how much love you build till the end."
+                    </p>
+                    <p class="text-center text-sm text-gray-600 mt-2">- Fatima & Ahmed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Story Photos -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 mb-8 shadow-sm">
+            <h3 class="text-xl font-bold text-gray-900 mb-6" data-ar="ذكرياتنا" data-en="Our Memories">ذكرياتنا</h3>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="relative group cursor-pointer">
+                    <img src="https://picsum.photos/seed/wedding1/400/300.jpg" class="w-full h-48 object-cover rounded-xl" alt="Wedding photo">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition rounded-xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <img src="https://picsum.photos/seed/couple1/400/300.jpg" class="w-full h-48 object-cover rounded-xl" alt="Couple photo">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition rounded-xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <img src="https://picsum.photos/seed/anniversary1/400/300.jpg" class="w-full h-48 object-cover rounded-xl" alt="Anniversary photo">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition rounded-xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <img src="https://picsum.photos/seed/family1/400/300.jpg" class="w-full h-48 object-cover rounded-xl" alt="Family photo">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition rounded-xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <img src="https://picsum.photos/seed/travel1/400/300.jpg" class="w-full h-48 object-cover rounded-xl" alt="Travel photo">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition rounded-xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+                <div class="relative group cursor-pointer">
+                    <img src="https://picsum.photos/seed/home1/400/300.jpg" class="w-full h-48 object-cover rounded-xl" alt="Home photo">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition rounded-xl flex items-center justify-center">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7"></path>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Engagement Section -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 shadow-sm">
+            <h3 class="text-xl font-bold text-gray-900 mb-6" data-ar="شارك أفكارك" data-en="Share Your Thoughts">شارك أفكارك</h3>
+            
+            <!-- Like and Comment Actions -->
+            <div class="flex items-center gap-4 mb-6">
+                <button onclick="likeStory()" class="flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 rounded-xl hover:bg-red-50 hover:border-red-300 transition">
+                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                    </svg>
+                    <span data-ar="أعجب بهذه القصة" data-en="Like this story">أعجب بهذه القصة</span>
+                </button>
+                <button onclick="shareStory()" class="flex items-center gap-2 bg-white border border-gray-200 px-4 py-2 rounded-xl hover:bg-blue-50 hover:border-blue-300 transition">
+                    <svg class="w-5 h-5 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m9.032 4.026a9.001 9.001 0 01-7.432 0m9.032-4.026A9.001 9.001 0 0112 3c-4.474 0-8.268 2.943-9.543 7a9.001 9.001 0 019.543 7z"></path>
+                    </svg>
+                    <span data-ar="مشاركة" data-en="Share">مشاركة</span>
+                </button>
+            </div>
+
+            <!-- Comment Section -->
+            <div class="space-y-4">
+                <div class="flex items-start gap-3">
+                    <img src="https://i.pravatar.cc/150?img=1" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="font-bold text-gray-900">Mohammed Ali</span>
+                                <span class="text-xs text-gray-500">2 hours ago</span>
+                            </div>
+                            <p class="text-gray-700 text-sm">Such an inspiring story! Congratulations to both of you. This gives me hope for my own journey.</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-2 text-sm text-gray-500">
+                            <button class="hover:text-primary transition">Like</button>
+                            <button class="hover:text-primary transition">Reply</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-3">
+                    <img src="https://i.pravatar.cc/150?img=5" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                        <div class="bg-gray-50 rounded-xl p-4">
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="font-bold text-gray-900">Mariam Khalid</span>
+                                <span class="text-xs text-gray-500">5 hours ago</span>
+                            </div>
+                            <p class="text-gray-700 text-sm">Beautiful! I love how you emphasized the importance of family approval and shared values. May Allah bless your marriage.</p>
+                        </div>
+                        <div class="flex items-center gap-4 mt-2 text-sm text-gray-500">
+                            <button class="hover:text-primary transition">Like</button>
+                            <button class="hover:text-primary transition">Reply</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Comment -->
+                <div class="flex items-start gap-3">
+                    <img src="https://i.pravatar.cc/150?img=current" class="w-10 h-10 rounded-full object-cover">
+                    <div class="flex-1">
+                        <textarea class="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary resize-none" rows="3" placeholder="Share your thoughts on this beautiful story..." data-placeholder-ar="Share your thoughts on this beautiful story..." data-placeholder-en="Share your thoughts on this beautiful story..."></textarea>
+                        <button class="mt-2 bg-primary text-white px-4 py-2 rounded-xl text-sm font-medium hover:bg-primary/90 transition">
+                            <span data-ar="نشر التعليق" data-en="Post Comment">نشر التعليق</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Related Stories -->
+        <div class="glass-card rounded-[2rem] border border-white/60 p-6 md:p-8 shadow-sm">
+            <h3 class="text-xl font-bold text-gray-900 mb-6" data-ar="المزيد من قصص النجاح" data-en="More Success Stories">المزيد من قصص النجاح</h3>
+            
+            <div class="space-y-4">
+                <div class="bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start gap-4">
+                        <img src="https://i.pravatar.cc/150?img=44" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900">Mariam & Khalid</h4>
+                                <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">Success Story</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">Our families introduced us, and we discovered we were meant to be together...</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span data-ar="1 week ago" data-en="1 week ago">1 week ago</span>
+                                <span data-ar="189 likes" data-en="189 likes">189 likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white border border-gray-100 rounded-xl p-4 hover:shadow-md transition cursor-pointer">
+                    <div class="flex items-start gap-4">
+                        <img src="https://i.pravatar.cc/150?img=28" class="w-12 h-12 rounded-full object-cover">
+                        <div class="flex-1">
+                            <div class="flex items-center gap-2 mb-1">
+                                <h4 class="font-bold text-gray-900">Aisha & Omar</h4>
+                                <span class="bg-green-100 text-green-700 text-xs px-2 py-1 rounded-full">Success Story</span>
+                            </div>
+                            <p class="text-sm text-gray-600 mb-2">Childhood sweethearts who found their way back to each other after years apart...</p>
+                            <div class="flex items-center gap-4 text-xs text-gray-400">
+                                <span data-ar="2 weeks ago" data-en="2 weeks ago">2 weeks ago</span>
+                                <span data-ar="156 likes" data-en="156 likes">156 likes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Like story function
+        function likeStory() {
+            const likeButton = event.currentTarget;
+            const isLiked = likeButton.classList.contains('text-red-600');
+            
+            if (isLiked) {
+                likeButton.classList.remove('text-red-600');
+                likeButton.classList.add('text-gray-600');
+            } else {
+                likeButton.classList.remove('text-gray-600');
+                likeButton.classList.add('text-red-600');
+                
+                // Show like animation
+                const heart = document.createElement('div');
+                heart.innerHTML = ' <svg class="w-8 h-8 text-red-500 animate-ping absolute" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path></svg>';
+                likeButton.appendChild(heart);
+                setTimeout(() => heart.remove(), 1000);
+            }
+        }
+
+        // Share story function
+        function shareStory() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Fatima & Ahmed - From Online Match to Eternal Love',
+                    text: 'Read this beautiful marriage story on Zawaj Qalbeen',
+                    url: window.location.href
+                });
+            } else {
+                // Fallback - copy to clipboard
+                navigator.clipboard.writeText(window.location.href);
+                
+                // Show success message
+                const message = document.createElement('div');
+                message.className = 'fixed top-20 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-6 py-3 rounded-full shadow-lg font-bold z-50 transition-opacity duration-500';
+                message.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V2"></path>
+                        </svg>
+                        <span data-ar="تم نسخ الرابط إلى الحافظة!" data-en="Link copied to clipboard!">تم نسخ الرابط إلى الحافظة!</span>
+                    </div>
+                `;
+                document.body.appendChild(message);
+                
+                setTimeout(() => {
+                    message.style.opacity = '0';
+                    setTimeout(() => message.remove(), 500);
+                }, 2000);
+            }
+        }
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
